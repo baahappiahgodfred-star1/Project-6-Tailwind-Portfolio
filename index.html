@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  Godfred Appiah Baah, Personal Portfolio
+  Checkpoint Project 6, Tailwind CSS
+  ---------------------------------------------------------------------
+  Built with Tailwind CSS via the Play CDN. Every style on this page is a
+  utility class written directly in the markup, which is what the brief
+  asks for, there is no separate stylesheet and no build step. Open the
+  file straight from disk and it works.
+
+  Section order:
+    header -> hero -> about -> skills -> projects -> contact -> footer
+  =====================================================================
+-->
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Godfred Appiah Baah, Business Analyst and IT security professional in Accra, Ghana. Python, SQL, data analysis, network security.">
+  <meta name="author" content="Godfred Appiah Baah">
+  <title>Godfred Appiah Baah, Business Analyst</title>
+
+  <!-- Google Fonts: Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS Play CDN, no build step, no npm, no PostCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!--
+    Tailwind config, inline.
+    This is what turns the page from "default Tailwind blue" into an
+    intentional palette: cyan is the primary accent, amber is the single
+    highlight, and Roboto replaces the default sans stack.
+  -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Roboto', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            /* THEME accent, cyan */
+            accent: {
+              50:  '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',   /* --accent */
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#164e63',
+            },
+            /* THEME accent-2, amber */
+            highlight: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',   /* --accent-2 */
+              600: '#d97706',
+            },
+            /* Shared neutral ramp used across all of Godfred's projects */
+            ink: {
+              DEFAULT: '#0f172a',
+              soft:    '#1e293b',
+            },
+          },
+          borderRadius: {
+            card: '14px',
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.08)',
+            lift: '0 2px 4px rgba(15,23,42,.06), 0 18px 40px rgba(15,23,42,.14)',
+          },
+          maxWidth: {
+            wrap: '1140px',
+          },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="font-sans antialiased bg-white text-ink leading-relaxed overflow-x-hidden">
+
+  <!-- Skip link: only visible once it receives keyboard focus -->
+  <a href="#main"
+     class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-4 focus:left-4
+            focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+    Skip to main content
+  </a>
+
+  <!-- =================================================================
+       1. HEADER
+       Name on the left, four nav links on the right. Below md the links
+       collapse into a mobile panel toggled by the button at the end of
+       the file. Sticky with a translucent blur so cards scroll under it.
+       ================================================================= -->
+  <header id="top"
+          class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-wrap items-center justify-between gap-4 px-6 py-4">
+
+      <!-- Name / brand -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent-600 text-lg font-black text-white">G</span>
+        <span class="leading-tight">
+          <span class="block text-base font-bold tracking-tight">Godfred Appiah Baah</span>
+          <span class="block text-xs font-medium uppercase tracking-[0.18em] text-accent-600">Business Analyst</span>
+        </span>
+      </a>
+
+      <!-- Desktop navigation (md and up) -->
+      <nav aria-label="Primary" class="hidden md:block">
+        <ul class="flex items-center gap-8 text-sm font-medium">
+          <li><a href="#home"     class="text-slate-600 transition hover:text-accent-600">Home</a></li>
+          <li><a href="#skills"   class="text-slate-600 transition hover:text-accent-600">Skills</a></li>
+          <li><a href="#projects" class="text-slate-600 transition hover:text-accent-600">Projects</a></li>
+          <li>
+            <a href="#contact"
+               class="rounded-full bg-accent-600 px-5 py-2.5 font-bold text-white shadow-sm transition hover:bg-accent-700">
+              Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Mobile menu button (below md) -->
+      <button id="menu-button" type="button"
+              aria-controls="mobile-menu" aria-expanded="false"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200
+                     text-ink transition hover:border-accent-600 hover:text-accent-600 md:hidden">
+        <span class="sr-only">Open main menu</span>
+        <!-- Hamburger icon -->
+        <svg id="icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <!-- Close icon, swapped in by the script at the bottom -->
+        <svg id="icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- Mobile navigation panel -->
+    <nav id="mobile-menu" aria-label="Mobile" class="hidden border-t border-slate-200 bg-white md:hidden">
+      <ul class="mx-auto flex max-w-wrap flex-col px-6 py-2 text-base font-medium">
+        <li><a href="#home"     class="block border-b border-slate-100 py-3 text-slate-700 hover:text-accent-600">Home</a></li>
+        <li><a href="#about"    class="block border-b border-slate-100 py-3 text-slate-700 hover:text-accent-600">About</a></li>
+        <li><a href="#skills"   class="block border-b border-slate-100 py-3 text-slate-700 hover:text-accent-600">Skills</a></li>
+        <li><a href="#projects" class="block border-b border-slate-100 py-3 text-slate-700 hover:text-accent-600">Projects</a></li>
+        <li class="py-3">
+          <a href="#contact"
+             class="block rounded-full bg-accent-600 px-5 py-3 text-center font-bold text-white">Contact</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===============================================================
+         2. HERO
+         Full-bleed background photograph of Godfred with a dark scrim on
+         the left so the headline stays legible. Text alignment, size and
+         spacing are all Tailwind utilities.
+         =============================================================== -->
+    <section id="home"
+             class="relative isolate flex min-h-[80vh] items-center overflow-hidden bg-ink bg-cover bg-[position:78%_18%] bg-no-repeat px-6 py-24 md:min-h-[88vh] md:py-32"
+             style="background-image: url('assets/godfred-hero.jpg');">
+
+      <!-- Scrim: dark on the left, clear on the right so the photo shows -->
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/95 via-ink/80 to-ink/25" aria-hidden="true"></div>
+      <!-- Extra bottom fade for the mobile stack -->
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/70 via-transparent to-transparent md:hidden" aria-hidden="true"></div>
+
+      <div class="mx-auto w-full max-w-wrap">
+        <div class="max-w-2xl text-left">
+
+          <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-accent-200 backdrop-blur">
+            <span class="h-1.5 w-1.5 rounded-full bg-highlight-500"></span>
+            Accra, Ghana
+          </p>
+
+          <h1 class="mb-6 text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            I am Godfred Appiah Baah,<br class="hidden sm:block">
+            <span class="text-accent-300">a Business Analyst.</span>
+          </h1>
+
+          <p class="mb-8 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            Three years securing systems as an IT security professional, now spent turning
+            what those systems record into decisions. I sit between the network diagram and
+            the balance sheet.
+          </p>
+
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#projects"
+               class="inline-flex items-center justify-center rounded-full bg-accent-600 px-7 py-3.5 text-sm font-bold text-white shadow-lift transition hover:bg-accent-500">
+              View my projects
+            </a>
+            <a href="#contact"
+               class="inline-flex items-center justify-center rounded-full border-2 border-white/30 px-7 py-3.5 text-sm font-bold text-white transition hover:border-white hover:bg-white/10">
+              Get in touch
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         3. ABOUT
+         Two-column grid: photograph on the left, copy plus three stat
+         tiles on the right. Stacks below lg.
+         =============================================================== -->
+    <section id="about" class="bg-white px-6 py-16 md:py-24">
+      <div class="mx-auto grid max-w-wrap items-center gap-12 lg:grid-cols-2 lg:gap-16">
+
+        <!-- Photograph, with a soft amber block behind it -->
+        <div class="relative">
+          <div class="absolute -bottom-5 -left-5 h-40 w-40 rounded-card bg-highlight-500/15" aria-hidden="true"></div>
+          <img src="assets/godfred-office.jpg"
+               alt="Godfred Appiah Baah standing in an office"
+               class="relative w-full rounded-card object-cover shadow-lift"
+               style="aspect-ratio: 4 / 5;"
+               loading="lazy">
+        </div>
+
+        <div>
+          <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-600">About me</p>
+          <h2 class="mb-5 text-3xl font-bold tracking-tight sm:text-4xl">
+            Security first, then the numbers.
+          </h2>
+
+          <p class="mb-4 max-w-[68ch] text-slate-600">
+            I have spent roughly three years as an IT security professional, designing,
+            implementing and maintaining the security measures that keep an organisation's
+            systems and data intact. Firewalls, VPNs, intrusion detection, hardening,
+            incident response.
+          </p>
+          <p class="mb-8 max-w-[68ch] text-slate-600">
+            What I do now combines that with business economics and data analysis. The same
+            logs and transaction records that a security team treats as evidence are also the
+            best description a business has of itself, and I use both readings.
+          </p>
+
+          <!-- Three small stat tiles -->
+          <dl class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <div class="rounded-card border border-slate-200 bg-slate-50 p-5">
+              <dt class="text-2xl font-black tracking-tight text-accent-600">3+</dt>
+              <dd class="mt-1 text-sm text-slate-600">Years in IT security</dd>
+            </div>
+            <div class="rounded-card border border-slate-200 bg-slate-50 p-5">
+              <dt class="text-2xl font-black tracking-tight text-accent-600">25%</dt>
+              <dd class="mt-1 text-sm text-slate-600">Operational cost cut</dd>
+            </div>
+            <div class="col-span-2 rounded-card border border-slate-200 bg-slate-50 p-5 sm:col-span-1">
+              <dt class="text-2xl font-black tracking-tight text-accent-600">40%</dt>
+              <dd class="mt-1 text-sm text-slate-600">Faster delivery times</dd>
+            </div>
+          </dl>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         4. SKILLS
+         CSS Grid via Tailwind: one column on a phone, two on a tablet,
+         four on a wide screen. Each tile is a card with an icon.
+         =============================================================== -->
+    <section id="skills" class="bg-slate-50 px-6 py-16 md:py-24">
+      <div class="mx-auto max-w-wrap">
+
+        <div class="mb-12 max-w-2xl">
+          <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-600">Skills</p>
+          <h2 class="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">What I work with</h2>
+          <p class="text-slate-600">
+            A working toolkit rather than a wish list. Everything below is something I have
+            used on a real system with real consequences.
+          </p>
+        </div>
+
+        <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+          <!-- Skill 1 -->
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3m8-6l4 3-4 3M14 5l-4 14"></path>
+              </svg>
+            </span>
+            <h3 class="mb-2 text-lg font-bold">Python</h3>
+            <p class="text-sm text-slate-600">Pandas, NumPy and Scikit-learn for cleaning, modelling and forecasting.</p>
+          </li>
+
+          <!-- Skill 2 -->
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 15l4-5 3 3 5-7"></path>
+              </svg>
+            </span>
+            <h3 class="mb-2 text-lg font-bold">Data visualisation</h3>
+            <p class="text-sm text-slate-600">Turning a query result into something a manager can act on in one look.</p>
+          </li>
+
+          <!-- Skill 3 -->
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+                <path stroke-linecap="round" d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path>
+              </svg>
+            </span>
+            <h3 class="mb-2 text-lg font-bold">SQL &amp; databases</h3>
+            <p class="text-sm text-slate-600">Schema design, query tuning, backup and recovery on relational systems.</p>
+          </li>
+
+          <!-- Skill 4 -->
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                <path stroke-linecap="round" d="M8 21h8M12 18v3"></path>
+              </svg>
+            </span>
+            <h3 class="mb-2 text-lg font-bold">Web development</h3>
+            <p class="text-sm text-slate-600">HTML, CSS and JavaScript, including the page you are reading.</p>
+          </li>
+
+          <!-- Skill 5 -->
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
+                <rect x="13" y="3" width="8" height="8" rx="1.5"></rect>
+                <rect x="3" y="13" width="8" height="8" rx="1.5"></rect>
+                <rect x="13" y="13" width="8" height="8" rx="1.5"></rect>
+              </svg>
+            </span>
+            <h3 class="mb-2 text-lg font-bold">Virtualisation</h3>
+            <p class="text-sm text-slate-600">Hypervisors, VM provisioning and isolated lab environments for testing.</p>
+          </li>
+
+          <!-- Skill 6 -->
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 10l2.5 2.5L7 15m5 0h4"></path>
+              </svg>
+            </span>
+            <h3 class="mb-2 text-lg font-bold">Scripting</h3>
+            <p class="text-sm text-slate-600">Python, Bash/Shell and PowerShell for anything that should not be manual.</p>
+          </li>
+
+          <!-- Skill 7 -->
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <path stroke-linecap="round" d="M6 10h.01M6 14h.01M10 10h8M10 14h5"></path>
+              </svg>
+            </span>
+            <h3 class="mb-2 text-lg font-bold">Operating systems</h3>
+            <p class="text-sm text-slate-600">Linux, Windows and Unix administration, hardening and troubleshooting.</p>
+          </li>
+
+          <!-- Skill 8 -->
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6l8-3z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"></path>
+              </svg>
+            </span>
+            <h3 class="mb-2 text-lg font-bold">Network security</h3>
+            <p class="text-sm text-slate-600">Firewalls, VPNs and IDS/IPS, design, deployment and ongoing tuning.</p>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         5. PROJECTS
+         Three cards, each with an image, a title and a description.
+         Grid: one column on mobile, three on lg.
+         =============================================================== -->
+    <section id="projects" class="bg-white px-6 py-16 md:py-24">
+      <div class="mx-auto max-w-wrap">
+
+        <div class="mb-12 max-w-2xl">
+          <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-600">Projects</p>
+          <h2 class="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">Selected work</h2>
+          <p class="text-slate-600">
+            Three engagements that show the range: network engineering, supply chain economics
+            and information systems audit.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+          <!-- Project 1 -->
+          <article class="group flex flex-col overflow-hidden rounded-card border border-slate-200 bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift">
+            <div class="overflow-hidden">
+              <img src="assets/project-networks.jpg"
+                   alt="Network patch panel with blue and grey ethernet cables plugged into numbered ports"
+                   class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"
+                   loading="lazy">
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <span class="mb-3 inline-flex w-fit rounded-full bg-accent-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-700">Djezzy</span>
+              <h3 class="mb-2 text-xl font-bold tracking-tight">Mobile Networks Design</h3>
+              <p class="mb-5 text-sm text-slate-600">
+                Coverage and capacity planning across 2G, 3G, 4G and 5G. Site surveys, link
+                budgets and cell layouts, then validating the design against measured field
+                data before rollout.
+              </p>
+              <ul class="mt-auto flex flex-wrap gap-2 text-xs">
+                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">RF planning</li>
+                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">2G, 5G</li>
+                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Field validation</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="group flex flex-col overflow-hidden rounded-card border border-slate-200 bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift">
+            <div class="overflow-hidden">
+              <img src="assets/project-supply.jpg"
+                   alt="Warehouse aisle with pallets of boxes stacked on high steel racking"
+                   class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"
+                   loading="lazy">
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <span class="mb-3 inline-flex w-fit rounded-full bg-highlight-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-highlight-600">EPE FADECO</span>
+              <h3 class="mb-2 text-xl font-bold tracking-tight">Supply Management</h3>
+              <p class="mb-5 text-sm text-slate-600">
+                Rebuilt procurement and stock policy around demand data instead of habit.
+                Operational costs fell 25% and delivery times improved 40% over the
+                engagement.
+              </p>
+              <ul class="mt-auto flex flex-wrap gap-2 text-xs">
+                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Demand forecasting</li>
+                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Cost analysis</li>
+                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Logistics</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="group flex flex-col overflow-hidden rounded-card border border-slate-200 bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift md:col-span-2 lg:col-span-1">
+            <div class="overflow-hidden">
+              <img src="assets/project-audit.jpg"
+                   alt="Laptop screen showing an analytics dashboard with cyan bar charts and line graphs"
+                   class="h-52 w-full object-cover transition duration-500 group-hover:scale-105"
+                   loading="lazy">
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <span class="mb-3 inline-flex w-fit rounded-full bg-accent-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-700">Blue Palm Farms</span>
+              <h3 class="mb-2 text-xl font-bold tracking-tight">Audit of Information Systems</h3>
+              <p class="mb-5 text-sm text-slate-600">
+                Full diagnosis of the information system alongside a financial analysis:
+                where data was entered twice, where controls were missing, and what each gap
+                was costing the business.
+              </p>
+              <ul class="mt-auto flex flex-wrap gap-2 text-xs">
+                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">IS diagnosis</li>
+                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Financial analysis</li>
+                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Internal controls</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         6. CONTACT
+         Two columns: details card on the left, form on the right.
+         Every input has a real <label for>.
+         =============================================================== -->
+    <section id="contact" class="bg-slate-50 px-6 py-16 md:py-24">
+      <div class="mx-auto grid max-w-wrap gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+
+        <!-- Left: details -->
+        <div>
+          <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-600">Contact</p>
+          <h2 class="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">Let's talk</h2>
+          <p class="mb-8 max-w-[60ch] text-slate-600">
+            Open to analyst work, security engagements and data projects. The fastest way to
+            reach me is email, I answer within a working day.
+          </p>
+
+          <div class="mb-8 flex items-center gap-4 rounded-card border border-slate-200 bg-white p-4 shadow-card">
+            <img src="assets/godfred-formal.png"
+                 alt="Portrait of Godfred Appiah Baah"
+                 class="h-16 w-16 shrink-0 rounded-full object-cover object-top"
+                 loading="lazy">
+            <div class="min-w-0">
+              <p class="font-bold leading-tight">Godfred Appiah Baah</p>
+              <p class="text-sm text-slate-500">Business Analyst &middot; Accra, Ghana</p>
+            </div>
+          </div>
+
+          <ul class="flex flex-col gap-3 text-sm">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-50 text-accent-600" aria-hidden="true">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"></path>
+                </svg>
+              </span>
+              <a href="mailto:baahappiahgodfred@gmail.com"
+                 class="break-all font-medium text-slate-700 hover:text-accent-600">baahappiahgodfred@gmail.com</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-50 text-accent-600" aria-hidden="true">
+                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.34 1.12 2.91.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5.01 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/>
+                </svg>
+              </span>
+              <a href="https://github.com/baahappiahgodfred-star1" target="_blank" rel="noopener"
+                 class="font-medium text-slate-700 hover:text-accent-600">github.com/baahappiahgodfred-star1</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-50 text-accent-600" aria-hidden="true">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"></path>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+              </span>
+              <span class="font-medium text-slate-700">Accra, Ghana</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: the form. Name, email, message, as required. -->
+        <div class="rounded-card border border-slate-200 bg-white p-6 shadow-card sm:p-8">
+          <form action="#contact" method="post" class="flex flex-col gap-5">
+
+            <div>
+              <label for="name" class="mb-2 block text-sm font-bold text-ink">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required
+                     placeholder="Your full name"
+                     class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-ink
+                            placeholder:text-slate-400 focus:border-accent-600 focus:outline-none
+                            focus:ring-2 focus:ring-accent-600/30">
+            </div>
+
+            <div>
+              <label for="email" class="mb-2 block text-sm font-bold text-ink">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required
+                     placeholder="you@example.com"
+                     class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-ink
+                            placeholder:text-slate-400 focus:border-accent-600 focus:outline-none
+                            focus:ring-2 focus:ring-accent-600/30">
+            </div>
+
+            <div>
+              <label for="message" class="mb-2 block text-sm font-bold text-ink">Message</label>
+              <textarea id="message" name="message" rows="6" required
+                        placeholder="What would you like to work on?"
+                        class="w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-ink
+                               placeholder:text-slate-400 focus:border-accent-600 focus:outline-none
+                               focus:ring-2 focus:ring-accent-600/30"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="inline-flex items-center justify-center rounded-full bg-accent-600 px-7 py-3.5
+                           text-sm font-bold text-white shadow-sm transition hover:bg-accent-700
+                           focus:outline-none focus:ring-2 focus:ring-accent-600/40 focus:ring-offset-2">
+              Send message
+            </button>
+
+            <p class="text-xs text-slate-500">
+              This is a checkpoint project, so the form does not post anywhere. Email works.
+            </p>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       7. FOOTER
+       Flex utilities throughout: the top row is a flex column that turns
+       into a row at sm, and the social icons are their own flex row.
+       ================================================================= -->
+  <footer class="bg-ink px-6 py-12 text-slate-300">
+    <div class="mx-auto flex max-w-wrap flex-col gap-8">
+
+      <div class="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
+
+        <a href="#top" class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent-600 text-lg font-black text-white">G</span>
+          <span class="leading-tight">
+            <span class="block font-bold text-white">Godfred Appiah Baah</span>
+            <span class="block text-xs uppercase tracking-[0.18em] text-accent-300">Business Analyst</span>
+          </span>
+        </a>
+
+        <!-- Social media icons -->
+        <ul class="flex items-center gap-3">
+          <li>
+            <a href="https://github.com/baahappiahgodfred-star1" target="_blank" rel="noopener"
+               class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
+              <span class="sr-only">GitHub</span>
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.34 1.12 2.91.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5.01 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener"
+               class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
+              <span class="sr-only">LinkedIn</span>
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.65h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.46-2.2 2.96V21h-4V9z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/" target="_blank" rel="noopener"
+               class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
+              <span class="sr-only">X, formerly Twitter</span>
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.53 3h3.02l-6.6 7.54L21.75 21h-5.9l-4.63-6.05L5.9 21H2.87l7.06-8.07L2.5 3h6.05l4.18 5.53L17.53 3zm-1.06 16.2h1.67L7.6 4.7H5.81l10.66 14.5z"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:baahappiahgodfred@gmail.com"
+               class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
+              <span class="sr-only">Email Godfred</span>
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bottom bar: copyright -->
+      <div class="flex flex-col gap-2 border-t border-white/10 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; 2026 Godfred Appiah Baah. All rights reserved.</p>
+        <p class="text-slate-400">Tailwind CSS checkpoint project &middot; Accra, Ghana</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       The only script on the page: toggling the mobile menu panel and
+       swapping the hamburger icon for a close icon. Tailwind has no
+       stateful JavaScript of its own, so this is written by hand.
+       ================================================================= -->
+  <script>
+    (function () {
+      var button   = document.getElementById('menu-button');
+      var menu     = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('icon-open');
+      var iconClose= document.getElementById('icon-close');
+
+      // Open/close the panel and keep aria-expanded honest.
+      function setOpen(open) {
+        menu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      button.addEventListener('click', function () {
+        setOpen(menu.classList.contains('hidden'));
+      });
+
+      // Tapping any link inside the panel closes it again.
+      menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false); });
+      });
+
+      // Escape closes the panel and returns focus to the button.
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+          setOpen(false);
+          button.focus();
+        }
+      });
+
+      // If the viewport grows past the md breakpoint while the panel is
+      // open, reset it so the desktop nav is not doubled up.
+      window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) {
+        if (e.matches) setOpen(false);
+      });
+    })();
+  </script>
+
+</body>
+</html>
