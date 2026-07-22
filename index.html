@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <!--
   =====================================================================
-  Godfred Appiah Baah, Personal Portfolio
+  Godfred Appiah Baah, personal portfolio
   Checkpoint Project 6, Tailwind CSS
   ---------------------------------------------------------------------
   Built with Tailwind CSS via the Play CDN. Every style on this page is a
   utility class written directly in the markup, which is what the brief
-  asks for, there is no separate stylesheet and no build step. Open the
+  asks for. There is no separate stylesheet and no build step. Open the
   file straight from disk and it works.
 
   Section order:
@@ -19,14 +19,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Godfred Appiah Baah, Business Analyst and IT security professional in Accra, Ghana. Python, SQL, data analysis, network security.">
   <meta name="author" content="Godfred Appiah Baah">
-  <title>Godfred Appiah Baah, Business Analyst</title>
+  <title>Godfred Appiah Baah | Business Analyst</title>
 
   <!-- Google Fonts: Roboto -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS Play CDN, no build step, no npm, no PostCSS -->
+  <!-- Tailwind CSS Play CDN. No build step, no npm, no PostCSS. -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!--
@@ -101,7 +101,7 @@
        the file. Sticky with a translucent blur so cards scroll under it.
        ================================================================= -->
   <header id="top"
-          class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/85 backdrop-blur-md">
+          class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/85">
     <div class="mx-auto flex max-w-wrap items-center justify-between gap-4 px-6 py-4">
 
       <!-- Name / brand -->
@@ -121,7 +121,7 @@
           <li><a href="#projects" class="text-slate-600 transition hover:text-accent-600">Projects</a></li>
           <li>
             <a href="#contact"
-               class="rounded-full bg-accent-600 px-5 py-2.5 font-bold text-white shadow-sm transition hover:bg-accent-700">
+               class="rounded-sm bg-accent-600 px-5 py-2.5 font-bold text-white shadow-sm transition hover:bg-accent-700">
               Contact
             </a>
           </li>
@@ -155,7 +155,7 @@
         <li><a href="#projects" class="block border-b border-slate-100 py-3 text-slate-700 hover:text-accent-600">Projects</a></li>
         <li class="py-3">
           <a href="#contact"
-             class="block rounded-full bg-accent-600 px-5 py-3 text-center font-bold text-white">Contact</a>
+             class="block rounded-sm bg-accent-600 px-5 py-3 text-center font-bold text-white">Contact</a>
         </li>
       </ul>
     </nav>
@@ -174,14 +174,14 @@
              style="background-image: url('assets/godfred-hero.jpg');">
 
       <!-- Scrim: dark on the left, clear on the right so the photo shows -->
-      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/95 via-ink/80 to-ink/25" aria-hidden="true"></div>
+      <div class="absolute inset-0 -z-10 from-ink/95 via-ink/80 to-ink/25" aria-hidden="true"></div>
       <!-- Extra bottom fade for the mobile stack -->
-      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/70 via-transparent to-transparent md:hidden" aria-hidden="true"></div>
+      <div class="absolute inset-0 -z-10 from-ink/70 via-transparent to-transparent md:hidden" aria-hidden="true"></div>
 
       <div class="mx-auto w-full max-w-wrap">
         <div class="max-w-2xl text-left">
 
-          <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-accent-200 backdrop-blur">
+          <p class="mb-4 inline-flex items-center gap-2 rounded-sm border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-accent-200">
             <span class="h-1.5 w-1.5 rounded-full bg-highlight-500"></span>
             Accra, Ghana
           </p>
@@ -199,11 +199,11 @@
 
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a href="#projects"
-               class="inline-flex items-center justify-center rounded-full bg-accent-600 px-7 py-3.5 text-sm font-bold text-white shadow-lift transition hover:bg-accent-500">
+               class="inline-flex items-center justify-center rounded-sm bg-accent-600 px-7 py-3.5 text-sm font-bold text-white shadow-lift transition hover:bg-accent-500">
               View my projects
             </a>
             <a href="#contact"
-               class="inline-flex items-center justify-center rounded-full border-2 border-white/30 px-7 py-3.5 text-sm font-bold text-white transition hover:border-white hover:bg-white/10">
+               class="inline-flex items-center justify-center rounded-sm border-2 border-white/30 px-7 py-3.5 text-sm font-bold text-white transition hover:border-white hover:bg-white/10">
               Get in touch
             </a>
           </div>
@@ -288,7 +288,7 @@
         <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
           <!-- Skill 1 -->
-          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:border-accent-200 hover:shadow-lift">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3m8-6l4 3-4 3M14 5l-4 14"></path>
@@ -299,7 +299,7 @@
           </li>
 
           <!-- Skill 2 -->
-          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:border-accent-200 hover:shadow-lift">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 15l4-5 3 3 5-7"></path>
@@ -310,7 +310,7 @@
           </li>
 
           <!-- Skill 3 -->
-          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:border-accent-200 hover:shadow-lift">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
@@ -322,7 +322,7 @@
           </li>
 
           <!-- Skill 4 -->
-          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:border-accent-200 hover:shadow-lift">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <rect x="3" y="4" width="18" height="14" rx="2"></rect>
@@ -334,7 +334,7 @@
           </li>
 
           <!-- Skill 5 -->
-          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:border-accent-200 hover:shadow-lift">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
@@ -348,7 +348,7 @@
           </li>
 
           <!-- Skill 6 -->
-          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:border-accent-200 hover:shadow-lift">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <rect x="3" y="4" width="18" height="16" rx="2"></rect>
@@ -360,7 +360,7 @@
           </li>
 
           <!-- Skill 7 -->
-          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:border-accent-200 hover:shadow-lift">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <rect x="2" y="6" width="20" height="12" rx="2"></rect>
@@ -372,7 +372,7 @@
           </li>
 
           <!-- Skill 8 -->
-          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-1 hover:border-accent-200 hover:shadow-lift">
+          <li class="group rounded-card border border-slate-200 bg-white p-6 shadow-card transition hover:border-accent-200 hover:shadow-lift">
             <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600" aria-hidden="true">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6l8-3z"></path>
@@ -380,7 +380,7 @@
               </svg>
             </span>
             <h3 class="mb-2 text-lg font-bold">Network security</h3>
-            <p class="text-sm text-slate-600">Firewalls, VPNs and IDS/IPS, design, deployment and ongoing tuning.</p>
+            <p class="text-sm text-slate-600">Firewalls, VPNs and IDS/IPS: design, deployment and ongoing tuning.</p>
           </li>
 
         </ul>
@@ -407,7 +407,7 @@
         <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
 
           <!-- Project 1 -->
-          <article class="group flex flex-col overflow-hidden rounded-card border border-slate-200 bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift">
+          <article class="group flex flex-col overflow-hidden rounded-card border border-slate-200 bg-white shadow-card transition hover:shadow-lift">
             <div class="overflow-hidden">
               <img src="assets/project-networks.jpg"
                    alt="Network patch panel with blue and grey ethernet cables plugged into numbered ports"
@@ -415,7 +415,7 @@
                    loading="lazy">
             </div>
             <div class="flex flex-1 flex-col p-6">
-              <span class="mb-3 inline-flex w-fit rounded-full bg-accent-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-700">Djezzy</span>
+              <span class="mb-3 inline-flex w-fit rounded-sm bg-accent-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-700">Djezzy</span>
               <h3 class="mb-2 text-xl font-bold tracking-tight">Mobile Networks Design</h3>
               <p class="mb-5 text-sm text-slate-600">
                 Coverage and capacity planning across 2G, 3G, 4G and 5G. Site surveys, link
@@ -423,15 +423,15 @@
                 data before rollout.
               </p>
               <ul class="mt-auto flex flex-wrap gap-2 text-xs">
-                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">RF planning</li>
-                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">2G, 5G</li>
-                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Field validation</li>
+                <li class="rounded-sm bg-slate-100 px-3 py-1 text-slate-600">RF planning</li>
+                <li class="rounded-sm bg-slate-100 px-3 py-1 text-slate-600">2G to 5G</li>
+                <li class="rounded-sm bg-slate-100 px-3 py-1 text-slate-600">Field validation</li>
               </ul>
             </div>
           </article>
 
           <!-- Project 2 -->
-          <article class="group flex flex-col overflow-hidden rounded-card border border-slate-200 bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift">
+          <article class="group flex flex-col overflow-hidden rounded-card border border-slate-200 bg-white shadow-card transition hover:shadow-lift">
             <div class="overflow-hidden">
               <img src="assets/project-supply.jpg"
                    alt="Warehouse aisle with pallets of boxes stacked on high steel racking"
@@ -439,7 +439,7 @@
                    loading="lazy">
             </div>
             <div class="flex flex-1 flex-col p-6">
-              <span class="mb-3 inline-flex w-fit rounded-full bg-highlight-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-highlight-600">EPE FADECO</span>
+              <span class="mb-3 inline-flex w-fit rounded-sm bg-highlight-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-highlight-600">EPE FADECO</span>
               <h3 class="mb-2 text-xl font-bold tracking-tight">Supply Management</h3>
               <p class="mb-5 text-sm text-slate-600">
                 Rebuilt procurement and stock policy around demand data instead of habit.
@@ -447,15 +447,15 @@
                 engagement.
               </p>
               <ul class="mt-auto flex flex-wrap gap-2 text-xs">
-                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Demand forecasting</li>
-                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Cost analysis</li>
-                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Logistics</li>
+                <li class="rounded-sm bg-slate-100 px-3 py-1 text-slate-600">Demand forecasting</li>
+                <li class="rounded-sm bg-slate-100 px-3 py-1 text-slate-600">Cost analysis</li>
+                <li class="rounded-sm bg-slate-100 px-3 py-1 text-slate-600">Logistics</li>
               </ul>
             </div>
           </article>
 
           <!-- Project 3 -->
-          <article class="group flex flex-col overflow-hidden rounded-card border border-slate-200 bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift md:col-span-2 lg:col-span-1">
+          <article class="group flex flex-col overflow-hidden rounded-card border border-slate-200 bg-white shadow-card transition hover:shadow-lift md:col-span-2 lg:col-span-1">
             <div class="overflow-hidden">
               <img src="assets/project-audit.jpg"
                    alt="Laptop screen showing an analytics dashboard with cyan bar charts and line graphs"
@@ -463,7 +463,7 @@
                    loading="lazy">
             </div>
             <div class="flex flex-1 flex-col p-6">
-              <span class="mb-3 inline-flex w-fit rounded-full bg-accent-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-700">Blue Palm Farms</span>
+              <span class="mb-3 inline-flex w-fit rounded-sm bg-accent-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-700">Blue Palm Farms</span>
               <h3 class="mb-2 text-xl font-bold tracking-tight">Audit of Information Systems</h3>
               <p class="mb-5 text-sm text-slate-600">
                 Full diagnosis of the information system alongside a financial analysis:
@@ -471,9 +471,9 @@
                 was costing the business.
               </p>
               <ul class="mt-auto flex flex-wrap gap-2 text-xs">
-                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">IS diagnosis</li>
-                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Financial analysis</li>
-                <li class="rounded-full bg-slate-100 px-3 py-1 text-slate-600">Internal controls</li>
+                <li class="rounded-sm bg-slate-100 px-3 py-1 text-slate-600">IS diagnosis</li>
+                <li class="rounded-sm bg-slate-100 px-3 py-1 text-slate-600">Financial analysis</li>
+                <li class="rounded-sm bg-slate-100 px-3 py-1 text-slate-600">Internal controls</li>
               </ul>
             </div>
           </article>
@@ -496,7 +496,7 @@
           <h2 class="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">Let's talk</h2>
           <p class="mb-8 max-w-[60ch] text-slate-600">
             Open to analyst work, security engagements and data projects. The fastest way to
-            reach me is email, I answer within a working day.
+            reach me is email. I answer within a working day.
           </p>
 
           <div class="mb-8 flex items-center gap-4 rounded-card border border-slate-200 bg-white p-4 shadow-card">
@@ -542,7 +542,7 @@
           </ul>
         </div>
 
-        <!-- Right: the form. Name, email, message, as required. -->
+        <!-- Right: the form. Name, email and message, as required. -->
         <div class="rounded-card border border-slate-200 bg-white p-6 shadow-card sm:p-8">
           <form action="#contact" method="post" class="flex flex-col gap-5">
 
@@ -574,7 +574,7 @@
             </div>
 
             <button type="submit"
-                    class="inline-flex items-center justify-center rounded-full bg-accent-600 px-7 py-3.5
+                    class="inline-flex items-center justify-center rounded-sm bg-accent-600 px-7 py-3.5
                            text-sm font-bold text-white shadow-sm transition hover:bg-accent-700
                            focus:outline-none focus:ring-2 focus:ring-accent-600/40 focus:ring-offset-2">
               Send message
@@ -614,7 +614,7 @@
         <ul class="flex items-center gap-3">
           <li>
             <a href="https://github.com/baahappiahgodfred-star1" target="_blank" rel="noopener"
-               class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
+               class="grid h-11 w-11 place-items-center rounded-sm border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
               <span class="sr-only">GitHub</span>
               <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.34 1.12 2.91.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5.01 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.06 10.06 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/>
@@ -623,7 +623,7 @@
           </li>
           <li>
             <a href="https://www.linkedin.com/" target="_blank" rel="noopener"
-               class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
+               class="grid h-11 w-11 place-items-center rounded-sm border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
               <span class="sr-only">LinkedIn</span>
               <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.65h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.46-2.2 2.96V21h-4V9z"/>
@@ -632,7 +632,7 @@
           </li>
           <li>
             <a href="https://x.com/" target="_blank" rel="noopener"
-               class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
+               class="grid h-11 w-11 place-items-center rounded-sm border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
               <span class="sr-only">X, formerly Twitter</span>
               <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M17.53 3h3.02l-6.6 7.54L21.75 21h-5.9l-4.63-6.05L5.9 21H2.87l7.06-8.07L2.5 3h6.05l4.18 5.53L17.53 3zm-1.06 16.2h1.67L7.6 4.7H5.81l10.66 14.5z"/>
@@ -641,7 +641,7 @@
           </li>
           <li>
             <a href="mailto:baahappiahgodfred@gmail.com"
-               class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
+               class="grid h-11 w-11 place-items-center rounded-sm border border-white/15 text-slate-300 transition hover:border-accent-400 hover:bg-white/5 hover:text-white">
               <span class="sr-only">Email Godfred</span>
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2"></rect>

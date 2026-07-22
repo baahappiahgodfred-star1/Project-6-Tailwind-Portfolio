@@ -1,4 +1,4 @@
-# Tailwind CSS Portfolio, Godfred Appiah Baah
+# Tailwind CSS Portfolio: Godfred Appiah Baah
 
 Checkpoint Project 6 submission by **Godfred Appiah Baah**
 Accra, Ghana · baahappiahgodfred@gmail.com · GitHub [`baahappiahgodfred-star1`](https://github.com/baahappiahgodfred-star1)
@@ -13,14 +13,14 @@ in the HTML**. One file, no stylesheet, no build step.
 > **Tailwind CSS Checkpoint.** Create a webpage for your personal portfolio using Tailwind CSS,
 > applying utility classes directly in the HTML.
 >
-> 1. **Header**, your name and a navigation menu with at least three items (Home, Projects,
+> 1. **Header**: your name and a navigation menu with at least three items (Home, Projects,
 >    Contact). Make it responsive so it collapses into a mobile menu on small screens.
-> 2. **Hero section**, a background image and a headline introducing yourself. Use Tailwind
+> 2. **Hero section**: a background image and a headline introducing yourself. Use Tailwind
 >    classes for text alignment, text size and margin/padding.
-> 3. **Skills section**, flexbox or grid layout, with Tailwind classes for styling and spacing.
-> 4. **Projects section**, a list of projects with images, titles and descriptions, as cards.
-> 5. **Contact form**, name, email and message fields.
-> 6. **Footer**, social media icons and copyright information, using flex utilities.
+> 3. **Skills section**: flexbox or grid layout, with Tailwind classes for styling and spacing.
+> 4. **Projects section**: a list of projects with images, titles and descriptions, as cards.
+> 5. **Contact form**: name, email and message fields.
+> 6. **Footer**: social media icons and copyright information, using flex utilities.
 
 ### Requirement checklist
 
@@ -111,21 +111,21 @@ tailwind-portfolio-checkpoint/
 
 ## Page contents
 
-**Header**, name, role, and navigation. Sticky with a translucent blur so cards pass under it.
+**Header**: name, role, and navigation. Sticky with a translucent blur so cards pass under it.
 
-**Hero**, a photograph of Godfred as the section background with a left-to-right dark scrim, so
+**Hero**: a photograph of Godfred as the section background with a left-to-right dark scrim, so
 the headline stays readable while the portrait stays visible on the right.
 
-**About**, three years in IT security, designing, implementing and maintaining the measures that
+**About**: three years in IT security, designing, implementing and maintaining the measures that
 keep systems and data intact, combined with business economics and data analysis. Three stat
 tiles pull out the numbers.
 
-**Skills**, eight cards: Python (Pandas, NumPy, Scikit-learn), data visualisation, SQL and
+**Skills**: eight cards: Python (Pandas, NumPy, Scikit-learn), data visualisation, SQL and
 database management, web development, virtualisation, scripting (Python, Bash/Shell,
 PowerShell), operating systems (Linux, Windows, Unix) and network security (firewalls, VPNs,
 IDS/IPS).
 
-**Projects**, three cards:
+**Projects**: three cards:
 
 | Project | Client | Summary |
 |---|---|---|
@@ -133,9 +133,9 @@ IDS/IPS).
 | Supply Management | EPE FADECO | Operational costs down 25%, delivery times up 40% |
 | Audit of Information Systems | Blue Palm Farms | Information system diagnosis and financial analysis |
 
-**Contact**, details card plus a name / email / message form.
+**Contact**: details card plus a name / email / message form.
 
-**Footer**, GitHub, LinkedIn, X and email icons, plus the copyright line.
+**Footer**: GitHub, LinkedIn, X and email icons, plus the copyright line.
 
 ---
 
